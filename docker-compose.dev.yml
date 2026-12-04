@@ -1,0 +1,15 @@
+name: product-management
+
+services:
+  ms-auth-dev:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    ports:
+      - "9104:8080"
+    networks:
+      - product-management_network
+
+networks:
+  product-management_network:
+    external: true
